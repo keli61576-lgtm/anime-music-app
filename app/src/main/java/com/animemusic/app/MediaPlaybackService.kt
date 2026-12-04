@@ -345,14 +345,11 @@ class MediaPlaybackService : MediaSessionService() {
         val current = exoPlayer.currentMediaItem ?: return
         val existingMeta = current.mediaMetadata
         val nextMeta = existingMeta.buildUpon()
-            .setTitle(title.ifBlank { existingMeta.title ?: "Anime Music™" })
-            .setArtist(artist.ifBlank { existingMeta.artist ?: "Anime Music™" })
+            .setTitle(title.ifBlank { existingMeta.title?.toString() ?: "Anime Music™" })
+            .setArtist(artist.ifBlank { existingMeta.artist?.toString() ?: "Anime Music™" })
             .build()
         val updated = current.buildUpon().setMediaMetadata(nextMeta).build()
-        val pos = exoPlayer.currentPosition
-        val wasPlaying = exoPlayer.playWhenReady
-        exoPlayer.replaceMediaItem(0, updated, pos)
-        exoPlayer.playWhenReady = wasPlaying
+        exoPlayer.replaceMediaItem(0, updated)
     }
 
     internal fun togglePlayPauseInternal() {
